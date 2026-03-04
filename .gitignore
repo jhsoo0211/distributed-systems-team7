@@ -1,0 +1,27 @@
+# --- Java & Kotlin ---
+*.class
+*.log
+*.ctxt
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# --- IntelliJ IDEA ---
+.idea/
+*.iml
+out/
+gen/
+.idea_modules/
+
+# --- Build Tools (Gradle/Maven) ---
+.gradle/
+build/
+target/
+
+# --- Project Specific (CM resources 등) ---
+# 프로젝트 안내문에 언급된 CM 관련 임시 파일이나 
+# 로컬 설정 파일이 있다면 여기에 추가하세요.
