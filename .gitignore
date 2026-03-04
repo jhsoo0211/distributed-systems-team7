@@ -9,10 +9,13 @@
 *.zip
 *.tar.gz
 *.rar
+hs_err_pid*
+replay_pid*
 
 # --- IntelliJ IDEA ---
 .idea/
 *.iml
+*.iws
 out/
 gen/
 .idea_modules/
@@ -21,7 +24,28 @@ gen/
 .gradle/
 build/
 target/
+gradle-app.setting
+!gradle-wrapper.jar
+.settings/
+.project
+.classpath
 
-# --- Project Specific (CM resources 등) ---
-# 프로젝트 안내문에 언급된 CM 관련 임시 파일이나 
-# 로컬 설정 파일이 있다면 여기에 추가하세요.
+# --- Spring Boot ---
+# 민감한 설정 정보가 포함될 수 있는 파일은 제외
+application-local.properties
+application-dev.properties
+*.key
+*.pem
+
+
+# --- UI & System ---
+*.fxml~
+*.css~
+.DS_Store
+Thumbs.db
+
+# --- 프로젝트 특화 ---
+# 텍스트 세션 저장 파일 (안내문 3.1 기능 관련)
+sessions/
+*.session
+*.bak
