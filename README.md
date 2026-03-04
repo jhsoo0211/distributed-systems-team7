@@ -5,8 +5,8 @@
 ---
 
 ## 👥 Team Information / 팀 정보
-* **Member 1**: [이름 / 학번]
-* **Member 2**: [이름 / 학번]
+* **Member 1**: [정현수 / 202315055]
+* **Member 2**: [최지민 / 학번]
 * **Role**: Backend (Spring Boot), Frontend (React), Distributed Algorithm
 
 ---
