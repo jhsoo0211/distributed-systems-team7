@@ -14,9 +14,9 @@
 ## 🛠 Tech Stack / 기술 스택
 * **Language**: Java 17
 * **IDE**: IntelliJ IDEA (Requirements Complied)
-* **Framework**: Spring Boot (Backend), React (Frontend)
+* **Framework**: Spring Boot (Backend), Vanilla JavaScript (Frontend)
 * **Communication**: WebSocket (STOMP)
-* **Database**: H2 (In-memory)
+* **Database**: H2 (Filed-base)
 
 ---
 
@@ -48,3 +48,4 @@
 2. 메인 애플리케이션 파일을 실행하거나 터미널에서 다음 명령어를 입력합니다.
    ```bash
    ./gradlew bootRun
+3. 서버가 시작되면 브라우저에서 **http://localhost:8080** 으로 접속합니다.
