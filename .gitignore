@@ -21,7 +21,7 @@ target/
 # --- Gradle ---
 .gradle/
 gradle-app.setting
-!gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.jar
 
 # --- IntelliJ IDEA ---
 .idea/
