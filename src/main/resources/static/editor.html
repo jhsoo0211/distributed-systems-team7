@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shared Editor</title>
+    <meta name="description" content="실시간 공유 텍스트 편집기">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="editor-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>📝 Shared Editor</h2>
+            </div>
+
+            <!-- Sessions section -->
+            <div class="sidebar-section">
+                <h3>📄 문서 세션</h3>
+                <button class="btn btn-secondary btn-sm" id="newSessionBtn" style="width:100%;margin-bottom:10px;">
+                    + 새 문서
+                </button>
+            </div>
+            <ul class="session-list" id="sessionList">
+                <!-- populated dynamically -->
+            </ul>
+
+            <!-- Online Users -->
+            <div class="sidebar-section">
+                <h3>👥 온라인 사용자</h3>
+                <ul class="online-users" id="onlineUsersList">
+                    <!-- populated dynamically -->
+                </ul>
+            </div>
+
+            <!-- Sidebar footer -->
+            <div class="sidebar-footer">
+                <div class="user-avatar" id="myAvatar" style="background:#6366f1;">U</div>
+                <div class="user-info">
+                    <div class="username" id="myUsername">User</div>
+                    <div class="role" id="myRole">USER</div>
+                </div>
+                <div style="display:flex;gap:6px;">
+                    <button class="btn-icon" id="adminBtn" title="관리자 설정" style="display:none;">⚙️</button>
+                    <button class="btn-icon" id="logoutBtn" title="로그아웃">🚪</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Editor Area -->
+        <main class="editor-main" id="editorMain">
+            <!-- No Session Selected -->
+            <div class="no-session" id="noSession">
+                <div class="icon">📄</div>
+                <p>문서를 선택하거나 새로 만들어 주세요</p>
+                <button class="btn btn-primary" id="noSessionNewBtn" style="width:auto;">새 문서 만들기</button>
+            </div>
+
+            <!-- Editor (hidden by default) -->
+            <div id="editorArea" style="display:none;flex:1;flex-direction:column;">
+                <!-- Toolbar -->
+                <div class="editor-toolbar">
+                    <div class="toolbar-left">
+                        <input type="text" class="session-title-input" id="sessionTitleInput" value="Untitled" readonly>
+                    </div>
+                    <div class="toolbar-center">
+                        <div class="active-editors" id="activeEditors">
+                            <!-- populated dynamically -->
+                        </div>
+                    </div>
+                    <div class="toolbar-right">
+                        <span class="save-status" id="saveStatus">
+                            <span>💾</span> 저장됨
+                        </span>
+                        <button class="btn btn-secondary btn-sm" id="saveBtn">저장</button>
+                    </div>
+                </div>
+
+                <!-- Editor Content -->
+                <div class="editor-content-wrapper">
+                    <div class="line-numbers" id="lineNumbers">
+                        <div class="line-num">1</div>
+                    </div>
+                    <div class="editor-textarea-wrapper" id="editorTextareaWrapper">
+                        <div id="lockOverlays"></div>
+                        <div id="remoteCursors"></div>
+                        <textarea id="editor-textarea" spellcheck="false" placeholder="여기에 텍스트를 입력하세요..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Status Bar -->
+                <div class="editor-statusbar">
+                    <div class="statusbar-left">
+                        <span id="cursorPosition">줄 1, 열 1</span>
+                        <span id="charCount">0 자</span>
+                    </div>
+                    <div class="statusbar-right">
+                        <span id="lockStatus">🔓 잠금 없음</span>
+                        <span id="connectionStatus">🟢 연결됨</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- New Session Modal -->
+    <div class="modal-overlay" id="newSessionModal">
+        <div class="modal">
+            <h2>새 문서 만들기</h2>
+            <div class="form-group">
+                <label for="newSessionTitle">문서 제목</label>
+                <input type="text" id="newSessionTitle" placeholder="제목을 입력하세요">
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" id="cancelNewSession">취소</button>
+                <button class="btn btn-primary" id="createNewSession" style="width:auto;">만들기</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/editor.js"></script>
+</body>
+</html>

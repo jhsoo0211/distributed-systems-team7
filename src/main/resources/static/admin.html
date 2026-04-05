@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shared Editor - 관리자</title>
+    <meta name="description" content="공유 텍스트 편집 시스템 - 관리자 설정">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="admin-layout">
+        <!-- Header -->
+        <header class="admin-header">
+            <h1>⚙️ 관리자 설정</h1>
+            <div class="admin-nav">
+                <a href="editor.html" id="backToEditor">← 에디터로 돌아가기</a>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <div class="admin-content">
+            <!-- Stats -->
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-card">
+                    <div class="stat-label">전체 사용자</div>
+                    <div class="stat-value" id="statTotalUsers">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">온라인 사용자</div>
+                    <div class="stat-value" id="statOnlineUsers">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">전체 세션</div>
+                    <div class="stat-value" id="statTotalSessions">0</div>
+                </div>
+            </div>
+
+            <!-- User Management -->
+            <div class="admin-panel">
+                <div class="panel-header">
+                    <h2>👤 사용자 관리</h2>
+                    <button class="btn btn-primary btn-sm" id="addUserBtn">+ 사용자 추가</button>
+                </div>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>아이디</th>
+                            <th>역할</th>
+                            <th>상태</th>
+                            <th>작업</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <!-- populated dynamically -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Session Management -->
+            <div class="admin-panel">
+                <div class="panel-header">
+                    <h2>📄 세션 관리</h2>
+                </div>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>제목</th>
+                            <th>생성자</th>
+                            <th>생성일</th>
+                            <th>작업</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sessionsTableBody">
+                        <!-- populated dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add User Modal -->
+    <div class="modal-overlay" id="addUserModal">
+        <div class="modal">
+            <h2>사용자 추가</h2>
+            <div class="form-group">
+                <label for="newUsername">아이디</label>
+                <input type="text" id="newUsername" placeholder="아이디">
+            </div>
+            <div class="form-group">
+                <label for="newPassword">비밀번호</label>
+                <input type="password" id="newPassword" placeholder="비밀번호">
+            </div>
+            <div class="form-group">
+                <label for="newRole">역할</label>
+                <select id="newRole" style="width:100%;padding:12px 16px;background:var(--bg-glass);border:1px solid var(--border-color);border-radius:var(--radius-md);color:var(--text-primary);font-family:inherit;font-size:15px;outline:none;">
+                    <option value="USER">USER</option>
+                    <option value="ADMIN">ADMIN</option>
+                </select>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" id="cancelAddUser">취소</button>
+                <button class="btn btn-primary" id="submitAddUser" style="width:auto;">추가</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

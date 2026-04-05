@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shared Editor - Login</title>
+    <meta name="description" content="실시간 공유 텍스트 편집 시스템 - 로그인">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="login-container">
+        <div class="login-card">
+            <div class="logo">
+                <h1>📝 Shared Editor</h1>
+                <p>실시간 공유 텍스트 편집 시스템</p>
+            </div>
+
+            <div class="login-error" id="loginError"></div>
+
+            <form id="loginForm" onsubmit="return false;">
+                <div class="form-group">
+                    <label for="username">아이디</label>
+                    <input type="text" id="username" placeholder="아이디를 입력하세요" autocomplete="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">비밀번호</label>
+                    <input type="password" id="password" placeholder="비밀번호를 입력하세요" autocomplete="current-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" id="loginBtn">
+                    로그인
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <p>계정이 없으신가요? <a href="#" id="registerLink">회원가입</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal">
+            <h2>회원가입</h2>
+            <div class="form-group">
+                <label for="regUsername">아이디</label>
+                <input type="text" id="regUsername" placeholder="사용할 아이디">
+            </div>
+            <div class="form-group">
+                <label for="regPassword">비밀번호</label>
+                <input type="password" id="regPassword" placeholder="비밀번호">
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" id="cancelRegister">취소</button>
+                <button class="btn btn-primary" id="submitRegister" style="width:auto;">가입하기</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>

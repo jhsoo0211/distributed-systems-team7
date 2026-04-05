@@ -12,31 +12,40 @@
 hs_err_pid*
 replay_pid*
 
+# --- Build ---
+build/
+bin/
+out/
+target/
+
+# --- Gradle ---
+.gradle/
+gradle-app.setting
+!gradle-wrapper.jar
+
 # --- IntelliJ IDEA ---
 .idea/
 *.iml
 *.iws
-out/
 gen/
 .idea_modules/
 
-# --- Build Tools (Gradle/Maven) ---
-.gradle/
-build/
-target/
-gradle-app.setting
-!gradle-wrapper.jar
+# --- Eclipse ---
 .settings/
 .project
 .classpath
 
+# --- VS Code ---
+.vscode/
+
 # --- Spring Boot ---
-# 민감한 설정 정보가 포함될 수 있는 파일은 제외
 application-local.properties
 application-dev.properties
 *.key
 *.pem
 
+# --- Database ---
+data/*.db
 
 # --- UI & System ---
 *.fxml~
@@ -44,8 +53,13 @@ application-dev.properties
 .DS_Store
 Thumbs.db
 
-# --- 프로젝트 특화 ---
-# 텍스트 세션 저장 파일 (안내문 3.1 기능 관련)
+# --- Project ---
 sessions/
 *.session
 *.bak
+
+# --- Claude Code ---
+.claude/
+
+# --- PDF ---
+*.pdf
