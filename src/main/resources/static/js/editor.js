@@ -222,6 +222,12 @@ function onWsConnected() {
     updateConnectionStatus(true);
     showToast('서버에 연결되었습니다.', 'success');
 
+    // 비정상 종료 시 서버가 정리할 수 있도록 websocket presence 등록
+    if (currentUser && currentUser.username) {
+        stompClient.send('/app/presence/register', {},
+            JSON.stringify({ username: currentUser.username }));
+    }
+
     stompClient.subscribe('/topic/notifications', (msg) => {
         handleNotification(JSON.parse(msg.body));
     });

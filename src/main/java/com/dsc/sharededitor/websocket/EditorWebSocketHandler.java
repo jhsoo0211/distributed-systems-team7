@@ -253,4 +253,33 @@ public class EditorWebSocketHandler {
         msg.put("users", userList);
         messagingTemplate.convertAndSend("/topic/session/" + sessionId + "/users", msg);
     }
+
+    /**
+     * 클라이언트가 비정상 종료되었을 때 disconnect 리스너가 호출
+     * 해당 사용자를 모든 세션 참가자 목록에서 제거하고 남은 참여자에게 통보
+     */
+    public void handleUnexpectedDisconnect(String username) {
+        if (username == null || username.isBlank()) return;
+
+        List<Long> affectedSessions = new ArrayList<>();
+        sessionUsers.forEach((sessionId, users) -> {
+            if (users.remove(username)) {
+                affectedSessions.add(sessionId);
+                if (users.isEmpty()) {
+                    sessionUsers.remove(sessionId);
+                }
+            }
+        });
+
+        for (Long sessionId : affectedSessions) {
+            broadcastSessionUsers(sessionId);
+
+            Map<String, Object> leaveMsg = new HashMap<>();
+            leaveMsg.put("type", "SESSION_USER_LEFT");
+            leaveMsg.put("username", username);
+            leaveMsg.put("sessionId", sessionId);
+            leaveMsg.put("abruptDisconnect", true);
+            messagingTemplate.convertAndSend("/topic/session/" + sessionId + "/users", leaveMsg);
+        }
+    }
 }

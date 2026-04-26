@@ -58,11 +58,16 @@ public class UserService {
         Optional<User> user = userRepository.findByUsername(username);
         if (user.isPresent()) {
             User u = user.get();
+            // 이미 오프라인인 경우 USER_LEFT 중복 알림을 보내지 않음.
+            if (!u.isOnline()) {
+                userColors.remove(u.getUsername());
+                return;
+            }
             u.setOnline(false);
             userRepository.save(u);
             userColors.remove(u.getUsername());
 
-            // Notify other clients
+            // 다른 클라이언트에게 접속 해제 알림
             Map<String, Object> notification = new HashMap<>();
             notification.put("type", "USER_LEFT");
             notification.put("userId", u.getId());
