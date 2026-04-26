@@ -124,6 +124,9 @@
         </div>
     </div>
 
-    <script src="js/editor.js"></script>
+    <script>
+        // 캐시 버스터: 매 페이지 로드마다 editor.js 강제 재다운로드
+        document.write('<script src="js/editor.js?v=' + Date.now() + '"><\/script>');
+    </script>
 </body>
 </html>

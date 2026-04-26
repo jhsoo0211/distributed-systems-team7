@@ -15,10 +15,13 @@ public class TextSessionService {
     @Autowired
     private TextSessionRepository textSessionRepository;
 
+    // 새 세션은 기본 여러 줄을 가진 빈 문서로 시작 → 사용자가 아무 줄에서나 시작 가능
+    private static final String DEFAULT_INITIAL_CONTENT = "\n".repeat(19);
+
     public TextSession createSession(String title, String createdBy) {
         TextSession session = new TextSession();
         session.setTitle(title);
-        session.setContent("");
+        session.setContent(DEFAULT_INITIAL_CONTENT);
         session.setCreatedBy(createdBy);
         session.setCreatedAt(LocalDateTime.now());
         session.setUpdatedAt(LocalDateTime.now());

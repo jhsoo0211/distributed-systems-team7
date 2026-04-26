@@ -76,7 +76,7 @@
 # 1. 서버가 실행 중이면 먼저 종료 (Ctrl+C)
 
 # 2. data 폴더 삭제
-rmdir /s /q data
+rm -r -fo data
 
 # 3. 서버 재시작 (기본 계정 자동 재생성)
 .\gradlew.bat bootRun
