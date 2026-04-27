@@ -94,7 +94,7 @@ Remove-Item -Recurse -Force data
 ### macOS / Linux
 ```bash
 rm -rf data/
-./gradlew bootRun
+gradle bootRun
 ```
 
 > 서버 재시작 시 `data/` 폴더가 없으면 자동으로 H2 데이터베이스가 새로 생성되며, admin(admin123) 및 user1~4(pass1~4) 기본 계정이 자동 생성됩니다.
