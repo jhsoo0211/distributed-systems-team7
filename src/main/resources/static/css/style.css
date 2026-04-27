@@ -252,6 +252,57 @@ body {
     color: var(--accent-primary-hover);
 }
 
+/* Field validation hints */
+.field-hint {
+    font-size: 12px;
+    min-height: 18px;
+    margin-top: 4px;
+    padding-left: 2px;
+    line-height: 1.4;
+    transition: all 0.2s ease;
+}
+
+.field-hint.hint-info {
+    color: var(--text-muted);
+}
+
+.field-hint.hint-error {
+    color: #fca5a5;
+}
+
+.field-hint.hint-success {
+    color: var(--accent-success);
+}
+
+/* Input field validation border states */
+.form-group input.input-error {
+    border-color: rgba(239, 68, 68, 0.5);
+    box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.1);
+}
+
+.form-group input.input-error:focus {
+    border-color: var(--accent-danger);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+.form-group input.input-success {
+    border-color: rgba(34, 197, 94, 0.5);
+    box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.1);
+}
+
+.form-group input.input-success:focus {
+    border-color: var(--accent-success);
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15);
+}
+
+/* Modal subtitle */
+.modal-subtitle {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-bottom: 20px;
+    margin-top: -12px;
+}
+
 /* ============================
    Editor Layout
    ============================ */
