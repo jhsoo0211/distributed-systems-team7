@@ -9,8 +9,8 @@
 ---
 
 ## Team Information / 팀 정보
-* **Member 1**: [정현수 / 202315055]
-* **Member 2**: [최지민 / 202315326]
+* **Member 1**: 정현수
+* **Member 2**: 최지민
 * **Role**: Backend (Spring Boot), Frontend (Vanilla JS), Distributed Algorithm
 
 ---
