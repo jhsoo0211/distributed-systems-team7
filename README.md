@@ -1,5 +1,9 @@
 # Distributed Shared Text Editor (Team 7)
 
+<p align="center">
+  <img src="docs/assets/intro.svg" alt="Distributed Shared Text Editor 소개 애니메이션" width="100%">
+</p>
+
 **Konkuk University Distributed Systems Term Project** **건국대학교 분산시스템 및 컴퓨팅 텀 프로젝트**
 
 ---
